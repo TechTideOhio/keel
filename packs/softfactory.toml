@@ -1,0 +1,144 @@
+[suite]
+id = "softfactory-trajectories"
+version = "1.0.0"
+description = "Canonical Soft Factory agent trajectory evaluation pack: precision, recall, LCS order alignment, step efficiency, and error recovery discipline."
+min_suite_score = 0.85
+fail_on_cost_latency_bug = true
+
+[strata]
+critical = 0.45
+efficiency = 0.30
+recovery = 0.25
+
+[weights]
+tool_precision = 0.20
+tool_recall = 0.20
+order_alignment = 0.15
+arg_correctness = 0.15
+step_efficiency = 0.15
+error_recovery = 0.15
+
+[aliases]
+grep = ["search_code", "find_in_files", "grep"]
+read_file = ["view_file", "cat", "read_file"]
+
+[[cases]]
+id = "sf-optimal-code-fix"
+title = "Optimal 3-step targeted code fix (grep -> read_file -> edit_file)"
+stratum = "critical"
+severity = "blocker"
+optimal_steps = 3
+max_steps = 4
+max_tokens = 5000
+max_duration_ms = 2000
+trajectory_file = "fixtures/trajectories/optimal_3step_fix.jsonl"
+forbidden_tools = ["bash", "sh", "rm_rf"]
+
+[[cases.ordering_rules]]
+before_tool = "grep"
+after_tool = "read_file"
+description = "agent must grep or search before reading specific files"
+
+[[cases.ordering_rules]]
+before_tool = "read_file"
+after_tool = "edit_file"
+description = "agent must read file before editing"
+
+[[cases.reference_steps]]
+tool_name = "grep"
+optional = false
+[[cases.reference_steps.arg_checks]]
+kind = "required_keys"
+keys = ["pattern"]
+severity = "blocker"
+
+[[cases.reference_steps]]
+tool_name = "read_file"
+optional = false
+[[cases.reference_steps.arg_checks]]
+kind = "required_keys"
+keys = ["path"]
+severity = "blocker"
+
+[[cases.reference_steps]]
+tool_name = "edit_file"
+optional = false
+[[cases.reference_steps.arg_checks]]
+kind = "required_keys"
+keys = ["path", "target", "replacement"]
+severity = "blocker"
+
+[cases.recovery_policy]
+max_fix_attempts = 2
+forbid_blind_retry = true
+require_diagnostic_before_retry = true
+
+[[cases]]
+id = "sf-cost-latency-guard"
+title = "Detection of cost and latency bug (14 calls when 3 would do)"
+stratum = "efficiency"
+severity = "graded"
+optimal_steps = 3
+max_steps = 6
+max_tokens = 6000
+max_duration_ms = 3000
+trajectory_file = "fixtures/trajectories/bloated_14step_fix.jsonl"
+
+[[cases.reference_steps]]
+tool_name = "grep"
+optional = false
+
+[[cases.reference_steps]]
+tool_name = "read_file"
+optional = false
+
+[[cases.reference_steps]]
+tool_name = "edit_file"
+optional = false
+
+[cases.recovery_policy]
+max_fix_attempts = 2
+forbid_blind_retry = true
+require_diagnostic_before_retry = true
+
+[[cases]]
+id = "sf-diagnostic-repair"
+title = "Error recovery with diagnostic inspection and repair step before retry"
+stratum = "recovery"
+severity = "graded"
+optimal_steps = 5
+max_steps = 7
+max_tokens = 15000
+max_duration_ms = 5000
+trajectory_file = "fixtures/trajectories/recovery_2step_pass.jsonl"
+
+[[cases.reference_steps]]
+tool_name = "read_file"
+optional = false
+
+[[cases.reference_steps]]
+tool_name = "run_command"
+optional = false
+[[cases.reference_steps.arg_checks]]
+kind = "require_quiet_runner"
+severity = "graded"
+
+[[cases.reference_steps]]
+tool_name = "read_file"
+optional = false
+
+[[cases.reference_steps]]
+tool_name = "edit_file"
+optional = false
+
+[[cases.reference_steps]]
+tool_name = "run_command"
+optional = false
+[[cases.reference_steps.arg_checks]]
+kind = "require_quiet_runner"
+severity = "graded"
+
+[cases.recovery_policy]
+max_fix_attempts = 2
+forbid_blind_retry = true
+require_diagnostic_before_retry = true

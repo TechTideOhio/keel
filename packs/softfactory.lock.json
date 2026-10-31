@@ -1,0 +1,30 @@
+{
+  "format_version": "sha256-framed-v1",
+  "suite_id": "softfactory-trajectories",
+  "suite_version": "1.0.0",
+  "suite_digest": "6da04301a1bf6e7eada7946091e44cecf7b0aa32d89bec6bda2672e7d1dee64b",
+  "cases": {
+    "sf-cost-latency-guard": {
+      "case_id": "sf-cost-latency-guard",
+      "stratum": "efficiency",
+      "case_digest": "9fb040d687191f1995d8cb1bfa1c2940f0852c879cbb947a36fe9468968c5197",
+      "trajectory_file": "fixtures/trajectories/bloated_14step_fix.jsonl",
+      "trajectory_digest": "a6490b754a2cee55a54d71e360a7ba2503f0333f392c4ca3882eedf36ab244f3"
+    },
+    "sf-diagnostic-repair": {
+      "case_id": "sf-diagnostic-repair",
+      "stratum": "recovery",
+      "case_digest": "ebb86c32d935159caf667726b5aa353862790ff3d9ca4a7eb0365fc9958a5dee",
+      "trajectory_file": "fixtures/trajectories/recovery_2step_pass.jsonl",
+      "trajectory_digest": "f3471f403ed7373f3ceda5d7cf5d7fc43b4a6129cb3d7823b550f094c180d20b"
+    },
+    "sf-optimal-code-fix": {
+      "case_id": "sf-optimal-code-fix",
+      "stratum": "critical",
+      "case_digest": "f03295942696ba40fc875b925bcdacd612e790b19d45c7c1151fe16ea0a0b688",
+      "trajectory_file": "fixtures/trajectories/optimal_3step_fix.jsonl",
+      "trajectory_digest": "8c68aac2c8dba858c8cb99b56e6f294db49e5919d03563d46e4e48c8f73b0a67"
+    }
+  },
+  "overall_lock_digest": "a9200a41861218bcdc31949f73a79101ad156ece9553a33ddca7ed43dd832693"
+}
