@@ -54,21 +54,21 @@ When agents loop through redundant file reads, blindly retry failing commands wi
 
 ---
 
-## Three Engineering Pillars
+## Three Engineering Pillars (Alex Cinovoj / TechTideAI)
 
-`keel` synthesizes the design principles of three leading software and agent engineers:
+`keel` synthesizes Alex Cinovoj's three core engineering pillars for multi-agent systems:
 
-### 1. Peter Steinberger Pattern: Ruthless Speed & Desktop Ergonomics
+### 1. Ruthless Speed & Desktop Ergonomics (Alex Cinovoj)
 - Single static compiled Rust binary (`lto = true`, `strip = true`, `panic = "abort"`).
 - Sub-20ms evaluation with zero embedded Python or Node daemon overhead.
 - Interactive audio alert: emits terminal bell character (`\x07`) the instant an agent trips an expensive cost/latency loop.
 
-### 2. Harrison Chase Pattern: Trajectory Observability & Ecosystem Interop
+### 2. Trajectory Observability & Ecosystem Interop (Alex Cinovoj)
 - Opens the agent black box: evaluates intermediate steps, arguments, token usage, and durations.
 - Tool equivalence classes: allows reference paths to accept interchangeable discovery tools (e.g. `grep` $\approx$ `search_code` $\approx$ `find_in_files`) so valid creative paths are rewarded.
 - Native OpenTelemetry / OpenInference export: emits W3C trace context compliant spans for direct visualization in LangSmith, Phoenix, or OpenTelemetry collectors.
 
-### 3. TJ Sweet (@orneryd) Pattern: Causal State Machines & Lineage Ledgers
+### 3. Causal State Machines & Lineage Ledgers (Alex Cinovoj)
 - Causal transition graph: models transitions between tool executions, error states, and repair actions with Bayesian Laplace-Dirichlet smoothing.
 - Cryptographic Merkle provenance: sequential SHA-256 chaining across steps guarantees unbroken execution provenance.
 - Fail-closed bounded recovery: strictly bounds error retries to 2 attempts and penalizes blind retries without prior diagnostic state inspection.
@@ -77,14 +77,16 @@ When agents loop through redundant file reads, blindly retry failing commands wi
 
 ## The Complete TideOS Eval Kit
 
-| Tool | Focus & Role | Status | Language Badge | Key Capability |
+| # | Tool | Crate | Release Binary | Core Responsibility |
 |---|---|---|---|---|
-| **Tool 1: reval** | Execution, quality gates, trace error analysis, sentinel watcher, OTel spans, Bayesian causal graph | Published (`TechTideOhio/reval`) | 100.0% Rust (206 KB) | Trace error coding -> Top 3 deterministic metrics |
-| **Tool 2: gild** | Golden ground-truth schema, stratification weights, check rubrics, cryptographic `gild.lock.json` | Published (`TechTideOhio/gild`) | 100.0% Rust (50 KB) | Explicit strata weights, SHA-256 lockfile |
-| **Tool 3: tessel** | Synthetic input generation from dimension tuples, combinatorial pairwise covering arrays, SplitMix64 PRNG | Published (`TechTideOhio/tessel`) | 100.0% Rust (83 KB) | Pairwise covering array guarantees (123x reduction) |
-| **Tool 4: assay** | Deterministic assertions first: JSON schema, pointers, limits, secrets, exec, in-memory SQL/RLS engine | Published (`TechTideOhio/assay`) | 100.0% Rust (~140 KB) | Zero-LLM assertions before model grading |
-| **Tool 5: tide-rill** | Offline retrieval and context support evaluation (Recall@k, Precision@k, MRR, linear nDCG@k, claim faithfulness) | Published prototype | 100.0% Rust | Retrieval metrics cross-checked against NIST `trec_eval` |
-| **Tool 6: keel** | Agent trajectory evaluation: precision/recall, sequence alignment, arguments, 14 vs 3 step efficiency, error recovery | Published (`TechTideOhio/keel`) | 100.0% Rust (2.07 MB) | Catches cost and latency bugs (14 calls when 3 would do) |
+| **1** | **`reval`** | `reval` | `2.07 MB` | **Trace Error Analysis, Gating & MCP Server** |
+| **2** | **`gild`** | `gild` | `2.46 MB` | **Golden Dataset Governance & Stratification** |
+| **3** | **`tessel`** | `tessel-eval` | `1.97 MB` | **Combinatorial Synthetic Scenario Generator** |
+| **4** | **`assay`** | `assay-eval` | `2.09 MB` | **Deterministic Assertions First & In-Memory RLS** |
+| **5** | **`tide-rill`** | `tide-rill` | `1.54 MB` | **Offline Retrieval Quality & Answer Faithfulness** |
+| **6** | **`keel`** | `keel-eval` | `1.91 MB` | **Agent Trajectory Alignment & Step Efficiency (14 vs 3 calls)** |
+| **7** | **`temper`** | `temper-eval` | `0.89 MB` | **Multi-Trial Reliability (pass@k vs pass^k at Real Temperature)** |
+| **8** | **`parley`** | `parley-eval` | `1.77 MB` | **Simulated Users for Multi-Turn State, Memory & Policy Evals** |
 
 ---
 
